@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/CinemaTicketBooking.csproj": {}
+    "C:\\Users\\H2\\OneDrive\\Desktop\\CinemaTicketBooking\\CinemaTicketBooking.csproj": {}
   },
   "projects": {
-    "/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/CinemaTicketBooking.csproj": {
+    "C:\\Users\\H2\\OneDrive\\Desktop\\CinemaTicketBooking\\CinemaTicketBooking.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/CinemaTicketBooking.csproj",
+        "projectUniqueName": "C:\\Users\\H2\\OneDrive\\Desktop\\CinemaTicketBooking\\CinemaTicketBooking.csproj",
         "projectName": "CinemaTicketBooking",
-        "projectPath": "/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/CinemaTicketBooking.csproj",
-        "packagesPath": "/Users/rehamgamal/.nuget/packages/",
-        "outputPath": "/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/",
+        "projectPath": "C:\\Users\\H2\\OneDrive\\Desktop\\CinemaTicketBooking\\CinemaTicketBooking.csproj",
+        "packagesPath": "C:\\Users\\H2\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\H2\\OneDrive\\Desktop\\CinemaTicketBooking\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/Users/rehamgamal/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\H2\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -39,7 +39,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -75,7 +75,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.300/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

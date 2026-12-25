@@ -18,14 +18,14 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EntryPointFilePath = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = CinemaTicketBooking
-build_property.ProjectDir = /Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/
+build_property.ProjectDir = C:\Users\H2\OneDrive\Desktop\CinemaTicketBooking\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/App.axaml]
+[C:/Users/H2/OneDrive/Desktop/CinemaTicketBooking/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
-[/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/Views/MainWindow.axaml]
+[C:/Users/H2/OneDrive/Desktop/CinemaTicketBooking/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

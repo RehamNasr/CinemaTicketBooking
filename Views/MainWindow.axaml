@@ -1,0 +1,260 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:CinemaTicketBooking.Controls"
+        x:Class="CinemaTicketBooking.Views.MainWindow"
+        Title="موفي بوك — حجز تذاكر السينما"
+        FlowDirection="RightToLeft"
+        Width="1360" Height="840"
+        MinWidth="1120" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#141519"
+        Foreground="#F9FAFB">
+
+  <Window.Styles>
+    <Style Selector="Button.nav">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#9CA3AF"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#252730"/>
+      <Setter Property="Foreground" Value="#F9FAFB"/>
+    </Style>
+    <Style Selector="Button.nav.active">
+      <Setter Property="Background" Value="#F59E0B"/>
+      <Setter Property="Foreground" Value="#141519"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.pill">
+      <Setter Property="Background" Value="#1E2027"/>
+      <Setter Property="Foreground" Value="#9CA3AF"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.pill.active">
+      <Setter Property="Background" Value="#F59E0B"/>
+      <Setter Property="Foreground" Value="#141519"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="#F59E0B"/>
+      <Setter Property="Foreground" Value="#141519"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D97706"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="205,*,370">
+
+    <!-- Sidebar (RTL: appears on the right) -->
+    <Border Grid.Column="0" Background="#1A1B21" Padding="16,22">
+      <StackPanel Spacing="6">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,0,0,22">
+          <Border Background="#F59E0B" CornerRadius="6" Width="26" Height="26">
+            <TextBlock Text="🎬" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+          </Border>
+          <TextBlock Text="موفي بوك" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" Foreground="#F9FAFB"/>
+        </StackPanel>
+
+        <Button Name="NavHome" Classes="nav active" Content="الرئيسية" Click="OnNavClicked"/>
+        <Button Name="NavFavourite" Classes="nav" Content="المفضلة" Click="OnNavClicked"/>
+        <Button Name="NavBonuses" Classes="nav" Content="المكافآت" Click="OnNavClicked"/>
+        <Button Name="NavFood" Classes="nav" Content="المأكولات والمشروبات" Click="OnNavClicked"/>
+        <Button Name="NavNotification" Classes="nav" Content="الإشعارات" Click="OnNavClicked"/>
+        <Button Name="NavSetting" Classes="nav" Content="الإعدادات" Click="OnNavClicked"/>
+        <Button Name="NavLogout" Classes="nav" Content="تسجيل الخروج" Click="OnNavClicked"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Center Area (Top Bar + Catalog) -->
+    <Grid Grid.Column="1" RowDefinitions="68,*" Margin="18,10,10,14">
+
+      <!-- Top Bar -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBox Name="TxtSearch"
+                   Width="230"
+                   Watermark="ابحث عن فيلم..."
+                   Background="#1E2027"
+                   BorderBrush="#343743"
+                   Foreground="#F9FAFB"
+                   CornerRadius="10"
+                   Padding="12,8"
+                   TextChanged="OnSearchChanged"/>
+          <StackPanel Name="GenrePillsPanel" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button Classes="pill active" Content="الكل" Tag="All" Click="OnGenreClicked"/>
+            <Button Classes="pill" Content="أفلام" Tag="أفلام" Click="OnGenreClicked"/>
+            <Button Classes="pill" Content="مسلسلات" Tag="مسلسلات" Click="OnGenreClicked"/>
+            <Button Classes="pill" Content="دراما" Tag="دراما" Click="OnGenreClicked"/>
+            <Button Classes="pill" Content="أنيميشن" Tag="أنيميشن" Click="OnGenreClicked"/>
+            <Button Classes="pill" Content="كوميديا" Tag="كوميديا" Click="OnGenreClicked"/>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- User Profile Chip -->
+        <Border Grid.Column="1" Background="#1E2027" CornerRadius="10" Padding="10,6" Margin="10,0,0,0">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Border Background="#F59E0B" CornerRadius="15" Width="30" Height="30">
+              <TextBlock Text="ت" Foreground="#141519" FontWeight="Bold" FontSize="12"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="توم أندرسون" FontSize="11.5" FontWeight="Bold" Foreground="#F9FAFB"/>
+              <TextBlock Text="tomanderson@gmail.com" FontSize="10" Foreground="#9CA3AF"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Scrollable Center Content -->
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,6,6,0">
+        <StackPanel Spacing="18">
+
+          <!-- Featured Hero Banner -->
+          <Border Name="HeroBanner" CornerRadius="16" Height="190" Padding="24">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,50%" EndPoint="100%,50%">
+                <GradientStop Color="#442A18" Offset="0"/>
+                <GradientStop Color="#F59E0B" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel VerticalAlignment="Center" Spacing="8">
+              <TextBlock Text="العرض المميز" FontSize="11" FontWeight="Bold" Foreground="#FCD34D"/>
+              <TextBlock Name="LblHeroTitle" Text="نهاية العالم (The World's End)" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+              <TextBlock Name="LblHeroSubtitle" Text="يونيفرسال بيكتشرز  •  كوميديا  •  $12.00 سعر التذكرة الأساسي" FontSize="12.5" Foreground="#E5E7EB"/>
+              <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                <Button Classes="accent" Content="احجز العرض المميز" Click="OnBookFeaturedClicked"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Popular Movie -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="الأفلام الشائعة" FontSize="16" FontWeight="Bold" Foreground="#F9FAFB"/>
+            <WrapPanel Name="PopularMoviesPanel" Orientation="Horizontal"/>
+          </StackPanel>
+
+          <!-- Continue Watching -->
+          <StackPanel Spacing="10">
+            <TextBlock Text="متابعة المشاهدة" FontSize="16" FontWeight="Bold" Foreground="#F9FAFB"/>
+            <WrapPanel Name="ContinueWatchingPanel" Orientation="Horizontal"/>
+          </StackPanel>
+
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- Booking Panel: Seat Map + Booking Form + Running Shows -->
+    <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Margin="6,14,16,14">
+      <StackPanel Spacing="12">
+
+        <!-- 1. Cinema Seat Map -->
+        <Border Background="#1E2027" CornerRadius="14" Padding="14">
+          <StackPanel Spacing="8">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Grid.Column="0">
+                <TextBlock Text="سينما نايت هوك" FontSize="14" FontWeight="Bold" Foreground="#F9FAFB"/>
+                <TextBlock Name="LblSeatsAvailable" Text="16 مقعد متاح • 1 محدد" FontSize="11" Foreground="#9CA3AF"/>
+              </StackPanel>
+              <Border Grid.Column="1" Background="#252730" CornerRadius="8" Padding="10,4" VerticalAlignment="Center">
+                <StackPanel>
+                  <TextBlock Text="10:30 ص" FontSize="11" FontWeight="Bold" Foreground="#F59E0B" HorizontalAlignment="Left"/>
+                  <TextBlock Text="21 مارس" FontSize="10" Foreground="#9CA3AF" HorizontalAlignment="Left"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+
+            <controls:SeatMapControl x:Name="SeatMap" Height="162"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 2. Ticket Booking & Price Calculator -->
+        <Border Background="#1E2027" CornerRadius="14" Padding="14">
+          <StackPanel Spacing="10">
+            <TextBlock Text="حجز التذاكر" FontSize="14" FontWeight="Bold" Foreground="#F9FAFB"/>
+
+            <!-- 1. Select a movie -->
+            <StackPanel Spacing="4">
+              <TextBlock Text="اختر الفيلم" FontSize="11" Foreground="#9CA3AF"/>
+              <ComboBox Name="CboMovie"
+                        HorizontalAlignment="Stretch"
+                        Background="#2B2E38"
+                        Foreground="#F9FAFB"
+                        SelectionChanged="OnMovieSelectionChanged"/>
+            </StackPanel>
+
+            <!-- 2. Number of tickets & 3. Ticket category -->
+            <Grid ColumnDefinitions="105,*">
+              <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,10,0">
+                <TextBlock Text="عدد التذاكر" FontSize="11" Foreground="#9CA3AF"/>
+                <NumericUpDown Name="NumTickets"
+                               Minimum="1" Maximum="20" Value="1"
+                               Increment="1" FormatString="0"
+                               Background="#2B2E38"
+                               Foreground="#F9FAFB"
+                               ValueChanged="OnTicketCountChanged"/>
+              </StackPanel>
+
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="فئة التذكرة" FontSize="11" Foreground="#9CA3AF"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                  <RadioButton Name="RdoStandard" Content="عادي" IsChecked="True" FontSize="11.5" Checked="OnCategoryChanged"/>
+                  <RadioButton Name="RdoVip" Content="VIP" FontSize="11.5" Checked="OnCategoryChanged"/>
+                  <RadioButton Name="RdoImax" Content="آيماكس" FontSize="11.5" Checked="OnCategoryChanged"/>
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+
+            <!-- 4. Live Price Preview -->
+            <TextBlock Name="LblLiveTotal" Text="سعر التذكرة: $12.00  •  الإجمالي: $12.00"
+                       FontSize="12.5" FontWeight="Bold" Foreground="#F59E0B"/>
+
+            <!-- 4 & 6. Calculate & Clear Buttons -->
+            <Grid ColumnDefinitions="*,110">
+              <Button Grid.Column="0" Classes="accent" Content="احسب واحجز"
+                      HorizontalAlignment="Stretch" Margin="0,0,8,0"
+                      Click="OnCalculateBookingClicked"/>
+              <Button Grid.Column="1" Content="مسح"
+                      HorizontalAlignment="Stretch"
+                      Background="#252730" Foreground="#F9FAFB" FontWeight="Bold"
+                      CornerRadius="8" Padding="10,8" HorizontalContentAlignment="Center"
+                      Cursor="Hand" Click="OnClearClicked"/>
+            </Grid>
+
+            <!-- 5. Display Booking Details -->
+            <Border Background="#252730" CornerRadius="10" Padding="10">
+              <TextBlock Name="TxtBookingDetails"
+                         Text="اختر الفيلم وعدد التذاكر وفئة التذكرة،&#x0a;ثم اضغط على 'احسب واحجز' لعرض التفاصيل."
+                         FontSize="11.5"
+                         Foreground="#E5E7EB"
+                         TextWrapping="Wrap"/>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- 3. Current Running Shows -->
+        <Border Background="#1E2027" CornerRadius="14" Padding="14">
+          <StackPanel Spacing="8">
+            <TextBlock Text="العروض الحالية" FontSize="13.5" FontWeight="Bold" Foreground="#F9FAFB"/>
+            <StackPanel Name="RunningShowsPanel" Spacing="6"/>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+  </Grid>
+</Window>

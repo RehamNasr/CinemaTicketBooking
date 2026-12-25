@@ -1,0 +1,14 @@
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/bin/Debug/net8.0-windows/CinemaTicketBooking
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/bin/Debug/net8.0-windows/CinemaTicketBooking.deps.json
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/bin/Debug/net8.0-windows/CinemaTicketBooking.runtimeconfig.json
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/bin/Debug/net8.0-windows/CinemaTicketBooking.dll
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/bin/Debug/net8.0-windows/CinemaTicketBooking.pdb
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.GeneratedMSBuildEditorConfig.editorconfig
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.AssemblyInfoInputs.cache
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.AssemblyInfo.cs
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.csproj.CoreCompileInputs.cache
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.dll
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/refint/CinemaTicketBooking.dll
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.pdb
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/CinemaTicketBooking.genruntimeconfig.cache
+/Users/rehamgamal/Desktop/desktop app/CinemaTicketBooking/obj/Debug/net8.0-windows/ref/CinemaTicketBooking.dll
